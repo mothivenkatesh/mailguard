@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Changed
+- Python 3.10 is now the minimum. The CLI crashed on 3.9.
+- Install from GitHub and build the Docker image locally. The `mailguard`
+  package on PyPI is a different project.
+
 ## [0.3.0] - 2026-04-11
 
 ### Fixed

@@ -9,7 +9,6 @@ from __future__ import annotations
 
 import csv
 import json
-import sys
 from pathlib import Path
 
 import typer
@@ -132,7 +131,9 @@ def bulk(
         email_idx = _detect_email_column(header)
         console.print(f"[dim]Using email column: {header[email_idx]!r}[/dim]")
 
-    emails = [row[email_idx] for row in data_rows if len(row) > email_idx and row[email_idx].strip()]
+    emails = [
+        row[email_idx] for row in data_rows if len(row) > email_idx and row[email_idx].strip()
+    ]
     console.print(f"[bold]Validating {len(emails)} emails...[/bold]")
 
     with Progress(
@@ -229,7 +230,8 @@ def update_lists() -> None:
             resp = httpx.get(url, timeout=30.0, follow_redirects=True)
             resp.raise_for_status()
             (data_dir / filename).write_text(resp.text, encoding="utf-8")
-            console.print(f"[green]✓[/green] {filename} updated ({len(resp.text.splitlines())} entries)")
+            count = len(resp.text.splitlines())
+            console.print(f"[green]✓[/green] {filename} updated ({count} entries)")
         except Exception as e:
             console.print(f"[red]✗[/red] {filename}: {e}")
 

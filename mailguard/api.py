@@ -12,7 +12,7 @@ from __future__ import annotations
 from typing import Any
 
 from fastapi import FastAPI, HTTPException
-from pydantic import BaseModel, EmailStr, Field
+from pydantic import BaseModel, Field
 
 from mailguard import __version__
 from mailguard.core import validate, validate_bulk

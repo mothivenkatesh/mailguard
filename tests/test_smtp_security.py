@@ -5,7 +5,6 @@ import pytest
 
 from mailguard.checks.smtp_check import (
     UnsafeSmtpArgument,
-    _sanitize_smtp_token,
     _validate_email_for_probe,
     _validate_hostname,
     smtp_probe,

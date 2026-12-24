@@ -7,8 +7,10 @@ crashes the pipeline — it returns a degraded but still-usable result.
 from __future__ import annotations
 
 import asyncio
+import contextlib
+from collections.abc import Iterable
 from dataclasses import asdict, dataclass, field
-from typing import Any, Iterable
+from typing import Any
 
 from mailguard.checks.catchall import detect_catchall
 from mailguard.checks.dbl import check_reputation
@@ -304,10 +306,8 @@ async def validate_bulk(
                 res = ValidationResult(email=email, errors=[f"fatal: {e}"])
             done += 1
             if progress_cb:
-                try:
+                with contextlib.suppress(Exception):
                     progress_cb(done, total)
-                except Exception:
-                    pass
             return idx, res
 
     tasks = [_one(i, e) for i, e in enumerate(items)]
