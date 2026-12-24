@@ -5,12 +5,10 @@
 **Async bulk email validator with 9-layer deliverability scoring.**
 A free, privacy-first alternative to ZeroBounce, NeverBounce & Hunter.io — built for GTM marketers.
 
-[![PyPI version](https://img.shields.io/pypi/v/mailguard.svg)](https://pypi.org/project/mailguard/)
-[![Python versions](https://img.shields.io/pypi/pyversions/mailguard.svg)](https://pypi.org/project/mailguard/)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)](pyproject.toml)
 [![CI](https://github.com/mothivenkatesh/mailguard/actions/workflows/ci.yml/badge.svg)](https://github.com/mothivenkatesh/mailguard/actions)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Docker](https://img.shields.io/badge/docker-ready-blue)](Dockerfile)
-[![Downloads](https://img.shields.io/pypi/dm/mailguard.svg)](https://pypi.org/project/mailguard/)
 
 **[Quickstart](#-quickstart) • [📖 Full Guide](GUIDE.md) • [Live demo](https://mailguard.streamlit.app) • [CLI](#-cli) • [API](#-rest-api) • [Docker](#-docker) • [Compare](#-compare)**
 
@@ -39,9 +37,13 @@ Every GTM team wastes time and sender reputation on bad email lists. Paid valida
 
 ## 🚀 Quickstart
 
+Needs Python 3.10 or newer.
+
 ```bash
-pip install mailguard
+pip install "git+https://github.com/mothivenkatesh/mailguard"
 ```
+
+> **Install from GitHub, as above.** The `mailguard` package on PyPI is a different project by another author.
 
 ```bash
 # Validate a single address
@@ -74,7 +76,8 @@ for r in results:
 **Web UI** (drag-and-drop for non-technical teammates):
 
 ```bash
-pip install "mailguard[web]"
+git clone https://github.com/mothivenkatesh/mailguard && cd mailguard
+pip install ".[web]"
 streamlit run mailguard/app.py
 ```
 
@@ -122,7 +125,7 @@ mailguard --version
 ## 🌐 REST API
 
 ```bash
-pip install "mailguard[api]"
+pip install "mailguard[api] @ git+https://github.com/mothivenkatesh/mailguard"
 uvicorn mailguard.api:app --port 8000
 ```
 
