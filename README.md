@@ -150,7 +150,9 @@ curl -X POST http://localhost:8000/validate \
 ## 🐳 Docker
 
 ```bash
-docker run --rm -p 8000:8000 ghcr.io/mothivenkatesh/mailguard:latest
+git clone https://github.com/mothivenkatesh/mailguard && cd mailguard
+docker build -t mailguard .
+docker run --rm -p 8000:8000 mailguard
 ```
 
 ## 🔄 n8n / Zapier / Make integration

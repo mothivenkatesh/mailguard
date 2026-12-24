@@ -84,28 +84,31 @@ Every check is fault-tolerant: an exception in one layer never crashes the pipel
 
 ## 4. Installation
 
-### Option A: From PyPI (recommended for most users)
+### Option A: From GitHub (recommended for most users)
 
 ```bash
-pip install mailguard
+pip install "git+https://github.com/mothivenkatesh/mailguard"
 ```
+
+> The `mailguard` package on PyPI is a different project by another author. Install from GitHub, as above.
 
 ### Option B: With web UI
 
 ```bash
-pip install "mailguard[web]"
+git clone https://github.com/mothivenkatesh/mailguard && cd mailguard
+pip install ".[web]"
 ```
 
 ### Option C: With REST API
 
 ```bash
-pip install "mailguard[api]"
+pip install "mailguard[api] @ git+https://github.com/mothivenkatesh/mailguard"
 ```
 
 ### Option D: Everything
 
 ```bash
-pip install "mailguard[all]"
+pip install "mailguard[all] @ git+https://github.com/mothivenkatesh/mailguard"
 ```
 
 ### Option E: From source (contributors / bleeding edge)
@@ -118,7 +121,7 @@ pip install -e ".[all]"
 
 ### System requirements
 
-- Python 3.9+
+- Python 3.10+
 - No database, Redis, or message broker needed
 - Outbound DNS on port 53 (any network)
 - *Optional:* outbound SMTP on port 25 (only if you want the SMTP probe layer)
@@ -127,7 +130,7 @@ pip install -e ".[all]"
 
 ```bash
 # 1. Install
-pip install mailguard
+pip install "git+https://github.com/mothivenkatesh/mailguard"
 
 # 2. Validate a single email
 mailguard check jane.doe@stripe.com
@@ -324,7 +327,8 @@ Best for non-technical teammates who just want to drag a CSV and download the re
 ### Local
 
 ```bash
-pip install "mailguard[web]"
+git clone https://github.com/mothivenkatesh/mailguard && cd mailguard
+pip install ".[web]"
 streamlit run mailguard/app.py
 ```
 
@@ -357,7 +361,7 @@ Best for: form validation on signup, n8n / Zapier / Make workflows, CRM webhooks
 ### Start the server
 
 ```bash
-pip install "mailguard[api]"
+pip install "mailguard[api] @ git+https://github.com/mothivenkatesh/mailguard"
 uvicorn mailguard.api:app --host 0.0.0.0 --port 8000
 ```
 
@@ -396,18 +400,22 @@ Visit `http://localhost:8000/docs` for the auto-generated Swagger UI.
 
 ## 10. Using Docker
 
-### One-liner
+### Build and run
 
 ```bash
-docker run --rm -p 8000:8000 ghcr.io/mothivenkatesh/mailguard:latest
+git clone https://github.com/mothivenkatesh/mailguard && cd mailguard
+docker build -t mailguard .
+docker run --rm -p 8000:8000 mailguard
 ```
 
 ### docker-compose
 
+Save this as `docker-compose.yml` in the cloned folder:
+
 ```yaml
 services:
   mailguard:
-    image: ghcr.io/mothivenkatesh/mailguard:latest
+    build: .
     ports: ["8000:8000"]
     restart: unless-stopped
 ```
@@ -415,7 +423,7 @@ services:
 ### Run the CLI inside the container
 
 ```bash
-docker run --rm -v "$PWD:/data" ghcr.io/mothivenkatesh/mailguard:latest \
+docker run --rm -v "$PWD:/data" mailguard \
   mailguard bulk /data/leads.csv -o /data/clean.csv
 ```
 
@@ -498,7 +506,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: pip install mailguard
+      - run: pip install "git+https://github.com/mothivenkatesh/mailguard"
       - run: |
           git log --format='%ae' origin/main..HEAD | while read email; do
             mailguard check "$email" --json | jq -e '.verdict != "undeliverable"' \
@@ -567,7 +575,7 @@ Pick based on your team.
 → **Streamlit Community Cloud** (free hosting) + drag-drop web UI. Zero-install for users. 10-minute setup.
 
 ### Path B: Technical founder / solo operator
-→ **Local CLI**. `pip install mailguard`, done. Run on your laptop.
+→ **Local CLI**. `pip install "git+https://github.com/mothivenkatesh/mailguard"`, done. Run on your laptop.
 
 ### Path C: Product team embedding in an app
 → **REST API on Docker**. Deploy to Fly.io (free tier), Railway ($5/mo), or a $5 Hetzner VPS. Unlocks form-submit validation.
@@ -612,7 +620,7 @@ iconv -f WINDOWS-1252 -t UTF-8 leads.csv > leads_utf8.csv
 ```
 
 ### "I get `ModuleNotFoundError: No module named 'streamlit'`"
-You installed the base package. Upgrade: `pip install "mailguard[web]"`.
+You installed the base package. Upgrade: `pip install "mailguard[web] @ git+https://github.com/mothivenkatesh/mailguard"`.
 
 ### "Validation takes forever"
 Bump concurrency: `-c 200`. If still slow, your bottleneck is DNS — try a faster resolver or enable `aiodns`.
