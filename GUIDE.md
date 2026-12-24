@@ -646,7 +646,7 @@ If you probe aggressively from a residential or VPS IP, yes. Keep concurrency lo
 mailguard itself stores nothing. Your compliance depends on what you do with the output and what you had the right to validate in the first place. Talk to your DPO.
 
 **Does mailguard work on Windows?**
-Yes. CI runs on Linux, macOS, and Windows × Python 3.10–3.12.
+Yes. CI runs on Linux and Windows × Python 3.10–3.12, and on macOS with Python 3.12.
 
 **Can I use mailguard for commercial work?**
 Yes. MIT license. Use it in your SaaS, your agency, your ETL pipeline, whatever.
